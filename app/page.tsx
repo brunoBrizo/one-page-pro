@@ -1,31 +1,29 @@
 "use client";
 
-import { useAuth } from '@/contexts/AuthContext';
-import { PricingSection } from '@/components/PricingSection';
-import { useTrialStatus } from '@/hooks/useTrialStatus';
+import { useAuth } from "@/contexts/AuthContext";
+import { PricingSection } from "@/components/PricingSection";
+import { useTrialStatus } from "@/hooks/useTrialStatus";
 // import { DemoWidget } from '@/components/DemoWidget';
 // import { MetricCard } from '@/components/MetricCard';
-import { TypewriterEffect } from '@/components/TypewriterEffect';
-import { FaReddit } from 'react-icons/fa';
-import { 
-  FaGithub, 
-  FaDiscord, 
+import { TypewriterEffect } from "@/components/TypewriterEffect";
+import { FaReddit } from "react-icons/fa";
+import {
+  FaGithub,
+  FaDiscord,
   FaProductHunt,
   FaXTwitter,
   FaHackerNews,
   FaInstagram,
   FaTiktok,
-  FaYoutube
-} from 'react-icons/fa6';
-import { 
- Lock, CreditCard, Moon
-} from 'lucide-react';
-import { motion, useScroll, useTransform } from 'framer-motion';
-import { useInView } from 'react-intersection-observer';
-import { useState } from 'react';
-import { useRouter } from 'next/navigation';
-import { Link as ScrollLink } from 'react-scroll';
-import { VideoModal } from '@/components/VideoModal';
+  FaYoutube,
+} from "react-icons/fa6";
+import { Lock, CreditCard, Moon } from "lucide-react";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { useInView } from "react-intersection-observer";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { Link as ScrollLink } from "react-scroll";
+import { VideoModal } from "@/components/VideoModal";
 
 /* eslint-disable @typescript-eslint/no-unused-vars */
 
@@ -34,36 +32,36 @@ const workflowSteps = [
   {
     title: "Step One",
     description: "First step of your workflow",
-    preview: <TypewriterEffect text="Processing step one..." />
+    preview: <TypewriterEffect text="Processing step one..." />,
   },
   {
     title: "Step Two",
     description: "Second step of your workflow",
-    preview: <TypewriterEffect text="Executing step two..." />
+    preview: <TypewriterEffect text="Executing step two..." />,
   },
   {
     title: "Step Three",
     description: "Third step of your workflow",
-    preview: <TypewriterEffect text="Running step three..." />
+    preview: <TypewriterEffect text="Running step three..." />,
   },
   {
     title: "Step Four",
     description: "Fourth step of your workflow",
-    preview: <TypewriterEffect text="Completing step four..." />
-  }
+    preview: <TypewriterEffect text="Completing step four..." />,
+  },
 ];
 
 // Update platforms to be generic
 const platforms = [
-  { name: 'Platform 1', icon: FaGithub },
-  { name: 'Platform 2', icon: FaDiscord },
-  { name: 'Platform 3', icon: FaReddit },
-  { name: 'Platform 4', icon: FaProductHunt },
-  { name: 'Platform 5', icon: FaXTwitter },
-  { name: 'Platform 6', icon: FaHackerNews },
-  { name: 'Platform 7', icon: FaInstagram },
-  { name: 'Platform 8', icon: FaTiktok },
-  { name: 'Platform 9', icon: FaYoutube }
+  { name: "Platform 1", icon: FaGithub },
+  { name: "Platform 2", icon: FaDiscord },
+  { name: "Platform 3", icon: FaReddit },
+  { name: "Platform 4", icon: FaProductHunt },
+  { name: "Platform 5", icon: FaXTwitter },
+  { name: "Platform 6", icon: FaHackerNews },
+  { name: "Platform 7", icon: FaInstagram },
+  { name: "Platform 8", icon: FaTiktok },
+  { name: "Platform 9", icon: FaYoutube },
 ];
 
 // Update workflowSections to be generic
@@ -72,64 +70,64 @@ const workflowSections = [
     id: "overview",
     title: "Overview",
     description: "Everything you need to build modern SaaS applications",
-    bgColor: "bg-white dark:bg-[#0B1120]"
+    bgColor: "bg-card",
   },
   {
     id: "authentication",
     title: "Authentication",
     description: "Secure user authentication with multiple providers",
-    bgColor: "bg-slate-50 dark:bg-[#0B1120]",
+    bgColor: "bg-background",
     metrics: [
       { label: "Auth Providers", value: "5+" },
       { label: "Setup Time", value: "2min" },
-      { label: "Security", value: "A+" }
-    ]
+      { label: "Security", value: "A+" },
+    ],
   },
   {
     id: "payments",
     title: "Payments",
     description: "Seamless payment integration with Stripe",
-    bgColor: "bg-white dark:bg-[#0B1120]",
+    bgColor: "bg-card",
     metrics: [
       { label: "Integration", value: "1-Click" },
       { label: "Providers", value: "Stripe" },
-      { label: "Setup Time", value: "5min" }
-    ]
+      { label: "Setup Time", value: "5min" },
+    ],
   },
   {
     id: "database",
     title: "Database",
     description: "Powerful database with Supabase integration",
-    bgColor: "bg-slate-50 dark:bg-[#0B1120]",
+    bgColor: "bg-background",
     metrics: [
       { label: "Database", value: "PostgreSQL" },
       { label: "Real-time", value: "Yes" },
-      { label: "Security", value: "RLS" }
-    ]
+      { label: "Security", value: "RLS" },
+    ],
   },
   {
     id: "features",
     title: "Features",
     description: "Additional features to enhance your application",
-    bgColor: "bg-white dark:bg-[#0B1120]",
+    bgColor: "bg-card",
     metrics: [
       { label: "Dark Mode", value: "Built-in" },
       { label: "Components", value: "50+" },
-      { label: "TypeScript", value: "100%" }
-    ]
+      { label: "TypeScript", value: "100%" },
+    ],
   },
   {
     id: "pricing",
     title: "Pricing",
     description: "Simple, transparent pricing for your needs",
-    bgColor: "bg-slate-50 dark:bg-[#0B1120]"
-  }
+    bgColor: "bg-background",
+  },
 ];
 
 // Custom Hook to create section progress values
 function useSectionProgressValues(numSections: number) {
   const { scrollYProgress } = useScroll();
-  
+
   // Create all transforms at once, at the top level
   const section1Progress = useTransform(
     scrollYProgress,
@@ -152,7 +150,12 @@ function useSectionProgressValues(numSections: number) {
     [0, 1]
   );
 
-  return [section1Progress, section2Progress, section3Progress, section4Progress];
+  return [
+    section1Progress,
+    section2Progress,
+    section3Progress,
+    section4Progress,
+  ];
 }
 
 // Feature cards data
@@ -161,33 +164,35 @@ const featureCards = [
     title: "Authentication",
     description: "Supabase auth with social providers",
     icon: <Lock className="h-6 w-6 text-primary" />,
-    bgGradient: "from-blue-500/10 to-purple-500/10"
+    bgGradient: "from-blue-500/10 to-purple-500/10",
   },
   {
     title: "Payments",
     description: "Stripe subscription management",
     icon: <CreditCard className="h-6 w-6 text-primary" />,
-    bgGradient: "from-green-500/10 to-emerald-500/10"
+    bgGradient: "from-green-500/10 to-emerald-500/10",
   },
   {
     title: "Dark Mode",
     description: "Built-in theme management",
     icon: <Moon className="h-6 w-6 text-primary" />,
-    bgGradient: "from-orange-500/10 to-red-500/10"
-  }
+    bgGradient: "from-orange-500/10 to-red-500/10",
+  },
 ];
 
 export default function LandingPage() {
   const { user } = useAuth();
   const { isInTrial } = useTrialStatus();
   const [activeSection, setActiveSection] = useState("overview");
-  const sectionProgressValues = useSectionProgressValues(workflowSections.length);
-  
+  const sectionProgressValues = useSectionProgressValues(
+    workflowSections.length
+  );
+
   const router = useRouter();
 
   const [dashboardRef, inView] = useInView({
     triggerOnce: true,
-    threshold: 0.1
+    threshold: 0.1,
   });
 
   const { scrollYProgress } = useScroll();
@@ -195,9 +200,9 @@ export default function LandingPage() {
   const [isVideoModalOpen, setIsVideoModalOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#0B1120] relative">
+    <div className="min-h-screen bg-background relative">
       {/* Enhanced Sticky Navigation */}
-      <nav className="sticky top-0 z-50 bg-white/80 dark:bg-neutral-darker/80 backdrop-blur-sm border-b border-slate-200 dark:border-slate-700">
+      <nav className="sticky top-0 z-50 bg-background/80 backdrop-blur-sm border-b border-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center py-4 overflow-x-auto hide-scrollbar">
             {workflowSections.map((section, index) => (
@@ -212,20 +217,24 @@ export default function LandingPage() {
                 className={`flex items-center cursor-pointer group min-w-fit mx-4 first:ml-0 last:mr-0`}
               >
                 <div className="relative">
-                  <span 
+                  <span
                     className={`w-8 h-8 rounded-full flex items-center justify-center mr-2 transition-all duration-300
-                      ${activeSection === section.id 
-                      ? 'bg-primary dark:bg-primary-light text-white' 
-                      : 'bg-primary/10 dark:bg-primary-light/10 text-primary dark:text-primary-light group-hover:bg-primary/20 dark:group-hover:bg-primary-light/20'}`}
+                      ${
+                        activeSection === section.id
+                          ? "bg-primary text-primary-foreground"
+                          : "bg-primary/10 text-primary group-hover:bg-primary/20"
+                      }`}
                   >
                     {index + 1}
                   </span>
                 </div>
-                <span 
+                <span
                   className={`text-sm font-medium transition-colors duration-300 hidden md:block whitespace-nowrap
-                    ${activeSection === section.id 
-                    ? 'text-primary dark:text-primary-light' 
-                    : 'text-slate-600 dark:text-slate-300 group-hover:text-primary dark:group-hover:text-primary-light'}`}
+                    ${
+                      activeSection === section.id
+                        ? "text-primary"
+                        : "text-muted-foreground group-hover:text-primary"
+                    }`}
                 >
                   {section.title}
                 </span>
@@ -238,19 +247,21 @@ export default function LandingPage() {
       {/* Hero Section - Now acts as Overview */}
       <div id="overview" className="relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-primary-light/10 to-accent-light/10" />
-        
+
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="relative pt-20 pb-16 sm:pb-24">
             {/* Header Content */}
             <div className="text-center">
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-slate-900 dark:text-white">
                 <span className="block">Next.js + Stripe + Supabase</span>
-                <span className="block text-primary dark:text-primary-light">Production-Ready Template</span>
+                <span className="block text-primary dark:text-primary-light">
+                  Production-Ready Template
+                </span>
               </h1>
               <p className="mt-6 max-w-2xl mx-auto text-lg text-slate-600 dark:text-slate-300">
                 Start building with authentication and payments in minutes.
               </p>
-              
+
               {/* CTA Buttons */}
               <div className="mt-10 flex gap-4 justify-center">
                 <motion.button
@@ -261,8 +272,8 @@ export default function LandingPage() {
                 >
                   Watch Demo
                 </motion.button>
-                <button 
-                  onClick={() => router.push('/dashboard')} 
+                <button
+                  onClick={() => router.push("/dashboard")}
                   className="px-8 py-3 bg-white dark:bg-neutral-dark hover:bg-slate-50 dark:hover:bg-neutral-darker text-primary dark:text-primary-light border-2 border-primary dark:border-primary-light rounded-lg shadow-lg hover:shadow-xl transition-all"
                 >
                   Start Free Trial
@@ -276,7 +287,8 @@ export default function LandingPage() {
               <div className="relative">
                 <pre className="relative rounded-xl bg-slate-900 p-8 shadow-2xl">
                   <code className="text-sm sm:text-base text-slate-100">
-                    <TypewriterEffect text={`// 🚀 The Ultimate Dev Setup
+                    <TypewriterEffect
+                      text={`// 🚀 The Ultimate Dev Setup
 import { useCoffee, useCode } from '@/hooks/dev';
 
 export const DevLife = () => {
@@ -290,7 +302,8 @@ export const DevLife = () => {
         {bugs === 0 ? '🎉 No Bugs!' : '🐛 Debug Time'}
       </Status>
     </div>
-  );`} />
+  );`}
+                    />
                   </code>
                 </pre>
               </div>
@@ -307,8 +320,12 @@ export const DevLife = () => {
                       {index + 1}
                     </div>
                     <div className="ml-8">
-                      <h3 className="font-semibold text-slate-900 dark:text-white">{step.title}</h3>
-                      <p className="text-sm text-slate-600 dark:text-slate-300">{step.description}</p>
+                      <h3 className="font-semibold text-slate-900 dark:text-white">
+                        {step.title}
+                      </h3>
+                      <p className="text-sm text-slate-600 dark:text-slate-300">
+                        {step.description}
+                      </p>
                     </div>
                   </motion.div>
                 ))}
@@ -378,7 +395,7 @@ export const DevLife = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="relative bg-white dark:bg-neutral-dark rounded-xl shadow-xl p-12 border border-slate-200 dark:border-slate-700">
             <div className="text-center">
-              <motion.h2 
+              <motion.h2
                 initial={{ y: 20 }}
                 whileInView={{ y: 0 }}
                 className="text-3xl font-bold text-slate-900 dark:text-white"
@@ -388,7 +405,7 @@ export const DevLife = () => {
               <p className="mt-4 text-lg text-slate-600 dark:text-slate-300">
                 Start using our product today
               </p>
-              
+
               <div className="mt-10 flex gap-4 justify-center">
                 <motion.button
                   whileHover={{ scale: 1.02 }}
@@ -398,10 +415,10 @@ export const DevLife = () => {
                 >
                   Watch Demo
                 </motion.button>
-                <motion.button 
+                <motion.button
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
-                  onClick={() => router.push('/dashboard')}
+                  onClick={() => router.push("/dashboard")}
                   className="px-8 py-3 bg-white dark:bg-neutral-dark hover:bg-slate-50 dark:hover:bg-neutral-darker text-primary dark:text-primary-light border-2 border-primary dark:border-primary-light rounded-lg shadow-lg hover:shadow-xl transition-all"
                 >
                   Start Free Trial
@@ -420,4 +437,3 @@ export const DevLife = () => {
     </div>
   );
 }
-
